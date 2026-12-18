@@ -7,7 +7,7 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [x] Svelte checks: 0 errors and 0 warnings; production frontend build succeeds.
 - [x] npm audit (all dependencies and production-only): 0 reported vulnerabilities.
 - [x] Rust formatting, locked metadata, and Share Core Clippy pass.
-- [x] Share Core suite: 13 tests pass, including encryption/decryption, tampering, malformed input, LAN transfer, interrupted transfer cleanup, and destination collision.
+- [x] Share Core suite: 14 tests pass, including empty-file round-trip, encryption/decryption, tampering, malformed input, LAN transfer, interrupted transfer cleanup, and destination collision.
 - [x] Linux x86_64 native binary and DEB/AppImage packages built locally; AppImage extraction validated.
 - [x] Linux desktop binary launched and remained running during a 10-second smoke test.
 - [ ] Windows/macOS CI package builds and native test jobs pass on the final source revision.

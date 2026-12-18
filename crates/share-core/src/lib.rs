@@ -182,6 +182,18 @@ mod tests {
         assert_eq!(fs::read(output).unwrap(), b"NEXUS-Q Share test data");
     }
     #[test]
+    fn empty_file_encrypts_and_decrypts() {
+        let dir = tempdir().unwrap();
+        let input = dir.path().join("empty.txt");
+        let encrypted = dir.path().join("empty.nqshare");
+        let output = dir.path().join("restored.txt");
+        fs::write(&input, b"").unwrap();
+        encrypt_file(&input, &encrypted, b"strong test passphrase").unwrap();
+        decrypt_file(&encrypted, &output, b"strong test passphrase").unwrap();
+        assert_eq!(fs::read(output).unwrap(), b"");
+    }
+
+    #[test]
     fn modified_ciphertext_fails_authentication_without_plaintext_output() {
         let dir = tempdir().unwrap();
         let input = dir.path().join("plain.txt");
