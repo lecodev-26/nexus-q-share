@@ -32,3 +32,21 @@ The receiver validates the transfer magic, bounds the declared length, checks th
 ## Future work
 
 A production protocol would require authenticated peer identity, replay and abuse controls, explicit consent and cancellation, secure transport negotiation, cross-platform networking tests, fuzzing, a separate threat model, and review before implementation.
+
+## Physical Linux-to-Android transfer smoke test — 2026-12-18
+
+A real LAN send was completed between two physical devices on the same `192.168.1.0/24` network:
+
+- Linux sender: `192.168.1.18` (NEXUS-Q Share Core `send_encrypted_file`, the same core function called by the Tauri desktop command).
+- Android receiver: `192.168.1.14`, using Termux/OpenBSD `nc` as a one-shot TCP capture listener on port `47821`.
+- A small synthetic plaintext fixture was encrypted on Linux through Share Core; no personal data was used.
+- Sender reported success. Termux captured the 16-byte `NQTRANS1` frame header plus the complete 161-byte `.nqshare` container.
+- Android-side Python validation confirmed transfer magic, declared length equals received payload length, and the payload begins with `NQSHARE1`; it saved `received.nqshare`.
+- SHA-256 of the encrypted container on Android matched Linux sender: `04b8a8e36db39fc1230ea25b31803badec9109bb0847ae0c31527b02f7587bce`.
+- Linux Share Core authenticated-decrypted the source encrypted container and `cmp` confirmed the recovered test plaintext exactly matched the fixture.
+
+### Firewall evidence / limits
+
+TCP `47821` was reachable from Linux to Android during the successful test, so no network filtering blocked that connection at that moment. This does **not** prove that Linux UFW or Android firewall features were enabled: UFW status requires administrator privileges on the Linux host, and Android firewall state was not independently inspected. No router port-forwarding was added. Do not mark the explicit firewall-enabled/blocked-port validation complete until firewall states are checked and a deny/allow test is run.
+
+This validates the Share Core sender over a physical LAN to a protocol-compatible Termux capture endpoint, not the full Tauri receiver UI on Android (Share is a desktop app) nor every supported OS combination.

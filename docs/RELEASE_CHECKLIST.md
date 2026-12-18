@@ -12,7 +12,8 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [x] Native executable launched and stayed alive for an 8-second smoke test; Fontconfig workaround log confirmed on this 2,187-family host.
 - [x] Latest source includes Linux-only WebKitGTK/Fontconfig mitigation and responsive/accessibility markup improvements (see `docs/diagnostics/2026-12-18-linux-webkitgtk-black-window-fontconfig.md`).
 - [ ] Windows/macOS CI package builds and native test jobs pass on the final source revision.
-- [ ] LAN send/receive manually tested between two separate physical devices with OS firewalls enabled.
+- [x] Physical Linux-to-Android LAN transfer completed using Share Core sender and a Termux TCP capture receiver; payload length/magic and SHA-256 verified (see `docs/architecture/LAN_TRANSFER_V1.md`).
+- [ ] Verify Linux and Android firewall states and run explicit firewall-deny/allow tests; current transfer only proves TCP 47821 was reachable at test time.
 
 ## Product and UX
 - [ ] Fresh install, launch, encrypt, decrypt, and checksum workflows verified on each supported OS.
@@ -42,7 +43,8 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [ ] Windows: build and install MSI/NSIS on a clean Windows VM; verify SmartScreen/signing expectations.
 - [ ] macOS Intel and Apple Silicon: build and install DMG; validate Gatekeeper, signing and notarization plan.
 - [ ] Run native core tests and desktop app smoke tests on each release platform.
-- [ ] LAN transfer test between two physical devices on each supported OS, including firewall denial, timeout, interrupted transfer, and destination collision.
+- [x] Linux-to-Android physical device transfer completed and encrypted payload integrity checked.
+- [ ] Full app receiver UX and two-device tests on other supported OSes; explicit firewall denial, timeout, interrupted transfer, and destination collision across the physical network.
 - [ ] Validate that receiver binding and firewall guidance are safe and clear for non-technical users.
 - [ ] Confirm artifacts, checksums, version metadata, and upgrade/uninstall behavior.
 - [ ] Document OS support, prerequisites, known issues, and installation steps.
