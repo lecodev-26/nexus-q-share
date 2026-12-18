@@ -1,5 +1,9 @@
 # NEXUS-Q Share
 
+<p align="center">
+  <img src="assets/branding/logo.png" alt="NEXUS-Q Share logo" width="180" />
+</p>
+
 ![NEXUS-Q Share banner](assets/branding/banner.png)
 
 **Secure. Encrypted. Private.**
