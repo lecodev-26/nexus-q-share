@@ -50,3 +50,13 @@ A real LAN send was completed between two physical devices on the same `192.168.
 TCP `47821` was reachable from Linux to Android during the successful test, so no network filtering blocked that connection at that moment. This does **not** prove that Linux UFW or Android firewall features were enabled: UFW status requires administrator privileges on the Linux host, and Android firewall state was not independently inspected. No router port-forwarding was added. Do not mark the explicit firewall-enabled/blocked-port validation complete until firewall states are checked and a deny/allow test is run.
 
 This validates the Share Core sender over a physical LAN to a protocol-compatible Termux capture endpoint, not the full Tauri receiver UI on Android (Share is a desktop app) nor every supported OS combination.
+## Follow-up firewall inspection — 2026-12-18
+
+A non-privileged inspection was performed after the physical transfer:
+
+- Linux host `mev`: `systemctl is-active ufw` reported `active`, but `/etc/ufw/ufw.conf` reports `ENABLED=no`. `firewalld` and the `nftables` service report inactive; `nftables` is disabled. The `ufw status` and live kernel ruleset could not be queried because administrator authentication was unavailable. Therefore the effective UFW/kernel filtering state is **not certified**; a systemd unit being active is not proof that UFW filtering is enabled.
+- Linux `ss -ltn` showed no listener on TCP `47821` during this later inspection; the one-shot transfer listener had already exited.
+- Android 17 / Termux runs as unprivileged app UID `10036`. `iptables` and `nft` executables are unavailable in Termux, and netlink interface inspection is denied by Android's app sandbox. Wi-Fi interface `wlan0` was visible as `192.168.1.14/24`, but Android's system firewall state cannot be read from this Termux context.
+- No firewall rules were changed. No explicit deny-then-allow firewall test was run. The earlier successful TCP transfer proves reachability at that time only; it is not a firewall policy test.
+
+**Status: incomplete.** To close this validation, inspect Linux's effective rules with administrator privileges and inspect Android's system firewall through an authorized system-level method; then apply a narrowly scoped temporary deny for TCP `47821`, verify the connection fails, remove the deny or add the narrowly scoped allow, verify the connection succeeds, and restore the original policy. Record the exact commands and outputs before marking the checklist complete.

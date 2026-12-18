@@ -55,3 +55,10 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [ ] Changelog and release notes list features, limitations, and known issues.
 - [ ] Internet peer-to-peer, relay hosting, temporary links, and sender identity remain marked unavailable until implemented and separately reviewed.
 - [ ] Tag and publish only after all required gates above are met.
+
+
+### Firewall inspection update — 2026-12-18
+
+- [ ] Linux effective UFW/kernel rules remain unverified: systemd reports the UFW unit active, but `/etc/ufw/ufw.conf` says `ENABLED=no`; privileged `ufw status`/ruleset inspection was unavailable.
+- [ ] Android 17 firewall state remains unverified: Termux runs unprivileged and cannot access `iptables`, `nftables`, or netlink inspection.
+- [ ] No explicit TCP 47821 deny/allow test has been performed; no firewall rules were changed. See `docs/architecture/LAN_TRANSFER_V1.md` for evidence and limitations.
