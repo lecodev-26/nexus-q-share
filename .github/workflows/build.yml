@@ -261,13 +261,15 @@ jobs:
 
       - name: Generate SHA-256 checksums
         working-directory: release-assets
-        run: sha256sum * > SHA256SUMS.txt
+        run: find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
 
       - name: Publish release and attach installers
         uses: softprops/action-gh-release@v2
         with:
           name: NEXUS-Q Share v0.1.0
           body_path: RELEASE_NOTES.md
-          files: release-assets/*
+          files: |
+            release-assets/**/*
+            release-assets/SHA256SUMS.txt
           draft: false
           prerelease: false
