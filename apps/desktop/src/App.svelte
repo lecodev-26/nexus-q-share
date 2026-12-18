@@ -37,7 +37,7 @@
 <svelte:head><title>NEXUS-Q Share</title><meta name="description" content="Private file encryption and integrity tools from NEXUS-Q." /></svelte:head>
 <div class="layout">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-icon">NQ</div><div><b>NEXUS-Q</b><small>SHARE</small></div></div>
+    <div class="brand"><img class="brand-logo" src="/branding/logo.png" alt="NEXUS-Q Share logo" /><div><b>NEXUS-Q</b><small>SHARE</small></div></div>
     <div class="nav-label">WORKSPACE</div>
     <button class:active={mode === "encrypt"} class="nav" onclick={() => { mode = "encrypt"; message = "Encrypt a file locally before sharing it."; error = false; }}><span>◈</span> Encrypt files</button>
     <button class:active={mode === "decrypt"} class="nav" onclick={() => { mode = "decrypt"; message = "Decrypt a NEXUS-Q Share file using its passphrase."; error = false; }}><span>◇</span> Decrypt files</button>

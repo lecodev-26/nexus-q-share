@@ -1,5 +1,7 @@
 # NEXUS-Q Share
 
+![NEXUS-Q Share banner](assets/branding/banner.png)
+
 **Secure. Encrypted. Private.**
 
 NEXUS-Q Share is a local-first desktop utility for encrypting files before sharing them, decrypting received files, and checking file integrity. It is built with Rust, Tauri 2, Svelte 5, TypeScript and Vite.
