@@ -8,8 +8,9 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [x] npm audit (all dependencies and production-only): 0 reported vulnerabilities.
 - [x] Rust formatting, locked metadata, and Share Core Clippy pass.
 - [x] Share Core suite: 14 tests pass, including empty-file round-trip, encryption/decryption, tampering, malformed input, LAN transfer, interrupted transfer cleanup, and destination collision.
-- [x] Linux x86_64 native binary and DEB/AppImage packages built locally; AppImage extraction validated.
-- [x] Final Linux AppImage launched and remained running during an 8-second smoke test.
+- [x] Linux x86_64 native binary and DEB/AppImage packages built locally; DEB metadata and AppImage extraction validated.
+- [x] Native executable launched and stayed alive for an 8-second smoke test; Fontconfig workaround log confirmed on this 2,187-family host.
+- [x] Latest source includes Linux-only WebKitGTK/Fontconfig mitigation and responsive/accessibility markup improvements (see `docs/diagnostics/2026-12-18-linux-webkitgtk-black-window-fontconfig.md`).
 - [ ] Windows/macOS CI package builds and native test jobs pass on the final source revision.
 - [ ] LAN send/receive manually tested between two separate physical devices with OS firewalls enabled.
 
@@ -17,7 +18,8 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [ ] Fresh install, launch, encrypt, decrypt, and checksum workflows verified on each supported OS.
 - [ ] Validate file picker and save dialog behavior, cancellation, duplicate destinations, and permission errors.
 - [ ] Confirm app icon, window title, version, README screenshots, and installer metadata.
-- [ ] Verify keyboard navigation, visible focus, screen-reader labels, scaling, and narrow-window behavior.
+- [x] Source review: active navigation semantics, status/error live regions, explicit accessible checksum-copy name, decorative icon hiding, visible keyboard focus, reduced-motion handling, and responsive layout added.
+- [ ] Manual keyboard-only, screen-reader, and UI scaling test with a human on the final packaged app.
 - [ ] Add clear recovery/error instructions without leaking secrets or sensitive file paths.
 
 ## Security and correctness
@@ -35,7 +37,8 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 
 ## Platform and packaging
 - [x] Linux x86_64: build DEB and AppImage, inspect package metadata, and verify AppImage extraction.
-- [ ] Linux: install on clean supported distributions; launch and uninstall smoke tests.
+- [x] Linux DEB payload staging extraction and removal smoke test; package metadata/dependencies inspected.
+- [ ] Privileged DEB installation, launch from installed path, and package-manager uninstall on a clean supported Linux system.
 - [ ] Windows: build and install MSI/NSIS on a clean Windows VM; verify SmartScreen/signing expectations.
 - [ ] macOS Intel and Apple Silicon: build and install DMG; validate Gatekeeper, signing and notarization plan.
 - [ ] Run native core tests and desktop app smoke tests on each release platform.

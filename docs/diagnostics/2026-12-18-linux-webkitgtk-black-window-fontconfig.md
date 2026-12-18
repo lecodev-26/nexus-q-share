@@ -43,7 +43,7 @@ This is a source-level accessibility improvement/review, not a full WCAG certifi
 - Linux release executable compiled; DEB package created and metadata/dependencies inspected.
 - DEB payload extracted into a disposable staging directory and removed again successfully (package install/uninstall filesystem smoke test; not a privileged system installation).
 - A physical two-device LAN transfer with both OS firewalls enabled is not yet verified: only the primary Linux host is online in the connected device inventory. Loopback/integration tests are not a substitute for that physical-device test.
-- AppImage generation and final package launch smoke test are pending completion.
+- DEB and AppImage bundles generated successfully (AppImage: 83.47 MiB); native binary launch smoke stayed alive for 8 seconds and logged the Fontconfig mitigation.
 
 ## References
 
