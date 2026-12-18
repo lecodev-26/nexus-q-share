@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "org.nexusq.share",
   "build": { "beforeDevCommand": "npm run dev", "devUrl": "http://localhost:1421", "beforeBuildCommand": "npm run build", "frontendDist": "dist" },
-  "app": { "withGlobalTauri": true, "windows": [{ "title": "NEXUS-Q Share", "width": 1100, "height": 760, "minWidth": 850, "minHeight": 620, "resizable": true }],
+  "app": { "withGlobalTauri": true, "windows": [{ "title": "NEXUS-Q Share", "width": 1100, "height": 760, "minWidth": 650, "minHeight": 600, "resizable": true }],
     "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost http://localhost:1421 ws://localhost:1421" } },
   "bundle": { "active": true, "targets": "all", "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"], "category": "Utility", "shortDescription": "Secure local file encryption and LAN transfer", "longDescription": "NEXUS-Q Share provides local file encryption, decryption, integrity checks, and one-shot encrypted LAN transfers. Internet transfer links and peer-to-peer features are not available in this preview." }
 }
