@@ -9,7 +9,7 @@ This checklist is a release gate. Do not tag or publish a stable release until e
 - [x] Rust formatting, locked metadata, and Share Core Clippy pass.
 - [x] Share Core suite: 14 tests pass, including empty-file round-trip, encryption/decryption, tampering, malformed input, LAN transfer, interrupted transfer cleanup, and destination collision.
 - [x] Linux x86_64 native binary and DEB/AppImage packages built locally; AppImage extraction validated.
-- [x] Linux desktop binary launched and remained running during a 10-second smoke test.
+- [x] Final Linux AppImage launched and remained running during an 8-second smoke test.
 - [ ] Windows/macOS CI package builds and native test jobs pass on the final source revision.
 - [ ] LAN send/receive manually tested between two separate physical devices with OS firewalls enabled.
 
