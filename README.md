@@ -33,6 +33,22 @@ NEXUS-Q Share is a local-first desktop utility for encrypting files before shari
 - Reject unsupported file formats, oversized files and accidental output overwrites.
 - 512 MiB maximum file size for the initial MVP.
 
+## Screenshots
+
+The v0.1.0 desktop interface, captured from the running Linux application.
+
+<p align="center">
+  <img src="assets/screenshots/encrypt-files.png" alt="NEXUS-Q Share encrypt files screen" width="49%" />
+  <img src="assets/screenshots/decrypt-files.png" alt="NEXUS-Q Share decrypt files screen" width="49%" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/integrity-check.png" alt="NEXUS-Q Share SHA-256 integrity check screen" width="49%" />
+  <img src="assets/screenshots/send-over-lan.png" alt="NEXUS-Q Share send encrypted file over LAN screen" width="49%" />
+</p>
+<p align="center">
+  <img src="assets/screenshots/receive-over-lan.png" alt="NEXUS-Q Share receive encrypted file over LAN screen" width="70%" />
+</p>
+
 ## Send a file over your trusted LAN
 
 1. On the receiving device, open **Receive over LAN**, choose where the `.nqshare` file will be saved, set a port (default `47821`), and start receiving. It waits up to 120 seconds for one connection.
